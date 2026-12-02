@@ -1,0 +1,196 @@
+[2026-06-22 10:41:13] === NUEVA PETICIÓN crear_orden.php ===
+[2026-06-22 10:41:13] SESSION user_id: NO SESSION
+[2026-06-22 10:41:13] GET compra_id: 2
+[2026-06-22 10:41:13] PAYPAL_MODE: sandbox
+[2026-06-22 10:41:13] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-06-22 10:41:13] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-06-22 10:41:13] APP_URL: https://fungamemc.net/
+[2026-06-22 10:41:13] ERROR: No hay sesión de usuario
+[2026-06-22 10:41:23] === NUEVA PETICIÓN crear_orden.php ===
+[2026-06-22 10:41:23] SESSION user_id: NO SESSION
+[2026-06-22 10:41:23] GET compra_id: 3
+[2026-06-22 10:41:23] PAYPAL_MODE: sandbox
+[2026-06-22 10:41:23] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-06-22 10:41:23] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-06-22 10:41:23] APP_URL: https://fungamemc.net/
+[2026-06-22 10:41:23] ERROR: No hay sesión de usuario
+[2026-06-22 10:45:24] === NUEVA PETICIÓN crear_orden.php ===
+[2026-06-22 10:45:24] SESSION user_id: 1
+[2026-06-22 10:45:24] GET compra_id: 4
+[2026-06-22 10:45:24] PAYPAL_MODE: sandbox
+[2026-06-22 10:45:24] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-06-22 10:45:24] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-06-22 10:45:24] APP_URL: https://fungamemc.net/
+[2026-06-22 10:45:24] Compra encontrada: ID=4 precio=3.55 producto_id=1
+[2026-06-22 10:45:24] Token HTTP code: 200
+[2026-06-22 10:45:24] Token curl error: ninguno
+[2026-06-22 10:45:24] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-06-22 10:45:24] Token OK: A21AAKCe8JAm171haQLG...
+[2026-06-22 10:45:24] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php precio=3.55
+[2026-06-22 10:45:24] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"compra_4","custom_id":"compra_4","amount":{"currency_code":"EUR","value":"3.55"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-06-22 10:45:25] Orden HTTP code: 201
+[2026-06-22 10:45:25] Orden curl error: ninguno
+[2026-06-22 10:45:25] Orden raw response: {"id":"4PN48680SU053024K","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/4PN48680SU053024K","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=4PN48680SU053024K","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/4PN48680SU053024K","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/4PN48680SU053024K/capture","rel":"capture","method":"POST"}]}
+[2026-06-22 10:45:25] Orden creada OK. order_id=4PN48680SU053024K
+[2026-06-22 10:45:25] paypal_order_id guardado en BD
+[2026-06-22 10:45:25] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=4PN48680SU053024K
+[2026-06-22 16:44:49] === NUEVA PETICIÓN crear_orden.php ===
+[2026-06-22 16:44:49] SESSION user_id: 1
+[2026-06-22 16:44:49] GET compra_id: 5
+[2026-06-22 16:44:49] PAYPAL_MODE: sandbox
+[2026-06-22 16:44:49] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-06-22 16:44:49] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-06-22 16:44:49] APP_URL: https://fungamemc.net/
+[2026-06-22 16:44:49] Compra encontrada: ID=5 precio=9099.00 producto_id=2
+[2026-06-22 16:44:49] Token HTTP code: 200
+[2026-06-22 16:44:49] Token curl error: ninguno
+[2026-06-22 16:44:49] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-06-22 16:44:49] Token OK: A21AAI1Q3SEszVNdfF8v...
+[2026-06-22 16:44:49] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php precio=9099.00
+[2026-06-22 16:44:49] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"compra_5","custom_id":"compra_5","amount":{"currency_code":"EUR","value":"9099.00"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-06-22 16:44:50] Orden HTTP code: 201
+[2026-06-22 16:44:50] Orden curl error: ninguno
+[2026-06-22 16:44:50] Orden raw response: {"id":"0VE13849H94202628","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/0VE13849H94202628","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=0VE13849H94202628","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/0VE13849H94202628","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/0VE13849H94202628/capture","rel":"capture","method":"POST"}]}
+[2026-06-22 16:44:50] Orden creada OK. order_id=0VE13849H94202628
+[2026-06-22 16:44:50] paypal_order_id guardado en BD
+[2026-06-22 16:44:50] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=0VE13849H94202628
+[2026-08-02 13:55:04] === NUEVA PETICIÓN crear_orden.php ===
+[2026-08-02 13:55:04] SESSION user_id: 1
+[2026-08-02 13:55:04] GET compra_id: 6
+[2026-08-02 13:55:04] PAYPAL_MODE: sandbox
+[2026-08-02 13:55:04] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-08-02 13:55:04] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-08-02 13:55:04] APP_URL: https://fungamemc.net
+[2026-08-02 13:55:04] Compra encontrada: ID=6 precio=0.35 producto_id=2
+[2026-08-02 13:55:04] Token HTTP code: 200
+[2026-08-02 13:55:04] Token curl error: ninguno
+[2026-08-02 13:55:04] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-08-02 13:55:04] Token OK: A21AAIQSqEJucrIRYehK...
+[2026-08-02 13:55:04] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php precio=0.35
+[2026-08-02 13:55:04] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"compra_6","custom_id":"compra_6","amount":{"currency_code":"EUR","value":"0.35"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-08-02 13:55:05] Orden HTTP code: 201
+[2026-08-02 13:55:05] Orden curl error: ninguno
+[2026-08-02 13:55:05] Orden raw response: {"id":"5WW431127K3657359","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5WW431127K3657359","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=5WW431127K3657359","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5WW431127K3657359","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5WW431127K3657359/capture","rel":"capture","method":"POST"}]}
+[2026-08-02 13:55:05] Orden creada OK. order_id=5WW431127K3657359
+[2026-08-02 13:55:05] paypal_order_id guardado en BD
+[2026-08-02 13:55:05] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=5WW431127K3657359
+[2026-08-04 21:34:44] === NUEVA PETICIÓN crear_orden.php ===
+[2026-08-04 21:34:44] SESSION user_id: 1
+[2026-08-04 21:34:44] GET orden_id: 1
+[2026-08-04 21:34:44] PAYPAL_MODE: sandbox
+[2026-08-04 21:34:44] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-08-04 21:34:44] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-08-04 21:34:44] APP_URL: https://fungamemc.net
+[2026-08-04 21:34:44] Orden encontrada: ID=1 total=9099.00 descuento=0.00
+[2026-08-04 21:34:44] Token HTTP code: 200
+[2026-08-04 21:34:44] Token curl error: ninguno
+[2026-08-04 21:34:44] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-08-04 21:34:44] Token OK: A21AAKyIZ-vugGIC485U...
+[2026-08-04 21:34:44] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php total=9099.00
+[2026-08-04 21:34:44] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"orden_1","custom_id":"orden_1","amount":{"currency_code":"EUR","value":"9099.00"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda\/carrito.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-08-04 21:34:45] Orden HTTP code: 201
+[2026-08-04 21:34:45] Orden curl error: ninguno
+[2026-08-04 21:34:45] Orden raw response: {"id":"3GL3321030493760G","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/3GL3321030493760G","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=3GL3321030493760G","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/3GL3321030493760G","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/3GL3321030493760G/capture","rel":"capture","method":"POST"}]}
+[2026-08-04 21:34:45] Orden creada OK. order_id=3GL3321030493760G
+[2026-08-04 21:34:45] paypal_order_id guardado en BD (ordenes)
+[2026-08-04 21:34:45] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=3GL3321030493760G
+[2026-08-04 21:54:43] === NUEVA PETICIÓN crear_orden.php ===
+[2026-08-04 21:54:43] SESSION user_id: 1
+[2026-08-04 21:54:43] GET orden_id: 2
+[2026-08-04 21:54:43] PAYPAL_MODE: sandbox
+[2026-08-04 21:54:43] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-08-04 21:54:43] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-08-04 21:54:43] APP_URL: https://fungamemc.net
+[2026-08-04 21:54:43] Orden encontrada: ID=2 total=9099.00 descuento=0.00
+[2026-08-04 21:54:44] Token HTTP code: 200
+[2026-08-04 21:54:44] Token curl error: ninguno
+[2026-08-04 21:54:44] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-08-04 21:54:44] Token OK: A21AAKyIZ-vugGIC485U...
+[2026-08-04 21:54:44] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php total=9099.00
+[2026-08-04 21:54:44] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"orden_2","custom_id":"orden_2","amount":{"currency_code":"EUR","value":"9099.00"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda\/carrito.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-08-04 21:54:45] Orden HTTP code: 201
+[2026-08-04 21:54:45] Orden curl error: ninguno
+[2026-08-04 21:54:45] Orden raw response: {"id":"5AH35073NJ382820D","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5AH35073NJ382820D","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=5AH35073NJ382820D","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5AH35073NJ382820D","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5AH35073NJ382820D/capture","rel":"capture","method":"POST"}]}
+[2026-08-04 21:54:45] Orden creada OK. order_id=5AH35073NJ382820D
+[2026-08-04 21:54:45] paypal_order_id guardado en BD (ordenes)
+[2026-08-04 21:54:45] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=5AH35073NJ382820D
+[2026-08-04 21:55:11] === NUEVA PETICIÓN crear_orden.php ===
+[2026-08-04 21:55:11] SESSION user_id: 1
+[2026-08-04 21:55:11] GET orden_id: 3
+[2026-08-04 21:55:11] PAYPAL_MODE: sandbox
+[2026-08-04 21:55:11] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-08-04 21:55:11] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-08-04 21:55:11] APP_URL: https://fungamemc.net
+[2026-08-04 21:55:11] Orden encontrada: ID=3 total=909900.00 descuento=0.00
+[2026-08-04 21:55:11] Token HTTP code: 200
+[2026-08-04 21:55:11] Token curl error: ninguno
+[2026-08-04 21:55:11] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-08-04 21:55:11] Token OK: A21AAKyIZ-vugGIC485U...
+[2026-08-04 21:55:11] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php total=909900.00
+[2026-08-04 21:55:11] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"orden_3","custom_id":"orden_3","amount":{"currency_code":"EUR","value":"909900.00"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda\/carrito.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-08-04 21:55:12] Orden HTTP code: 201
+[2026-08-04 21:55:12] Orden curl error: ninguno
+[2026-08-04 21:55:12] Orden raw response: {"id":"6SF63241R46542922","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/6SF63241R46542922","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=6SF63241R46542922","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/6SF63241R46542922","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/6SF63241R46542922/capture","rel":"capture","method":"POST"}]}
+[2026-08-04 21:55:12] Orden creada OK. order_id=6SF63241R46542922
+[2026-08-04 21:55:12] paypal_order_id guardado en BD (ordenes)
+[2026-08-04 21:55:12] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=6SF63241R46542922
+[2026-11-07 16:18:00] === NUEVA PETICIÓN crear_orden.php ===
+[2026-11-07 16:18:00] SESSION user_id: 1
+[2026-11-07 16:18:00] GET orden_id: 4
+[2026-11-07 16:18:00] PAYPAL_MODE: sandbox
+[2026-11-07 16:18:00] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-11-07 16:18:00] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-11-07 16:18:00] APP_URL: https://fungamemc.net
+[2026-11-07 16:18:00] Orden encontrada: ID=4 total=400356.00 descuento=0.00
+[2026-11-07 16:18:01] Token HTTP code: 200
+[2026-11-07 16:18:01] Token curl error: ninguno
+[2026-11-07 16:18:01] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-11-07 16:18:01] Token OK: A21AAInjiqGoW7aj_ds_...
+[2026-11-07 16:18:01] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php total=400356.00
+[2026-11-07 16:18:01] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"orden_4","custom_id":"orden_4","amount":{"currency_code":"EUR","value":"400356.00"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda\/carrito.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-11-07 16:18:02] Orden HTTP code: 201
+[2026-11-07 16:18:02] Orden curl error: ninguno
+[2026-11-07 16:18:02] Orden raw response: {"id":"5FF50694UR816524C","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5FF50694UR816524C","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=5FF50694UR816524C","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5FF50694UR816524C","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/5FF50694UR816524C/capture","rel":"capture","method":"POST"}]}
+[2026-11-07 16:18:02] Orden creada OK. order_id=5FF50694UR816524C
+[2026-11-07 16:18:02] paypal_order_id guardado en BD (ordenes)
+[2026-11-07 16:18:02] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=5FF50694UR816524C
+[2026-11-12 19:47:51] === NUEVA PETICIÓN crear_orden.php ===
+[2026-11-12 19:47:51] SESSION user_id: 1
+[2026-11-12 19:47:51] GET orden_id: 5
+[2026-11-12 19:47:51] PAYPAL_MODE: sandbox
+[2026-11-12 19:47:51] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-11-12 19:47:51] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-11-12 19:47:51] APP_URL: https://fungamemc.net
+[2026-11-12 19:47:51] Orden encontrada: ID=5 total=0.35 descuento=0.00
+[2026-11-12 19:47:52] Token HTTP code: 200
+[2026-11-12 19:47:52] Token curl error: ninguno
+[2026-11-12 19:47:52] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-11-12 19:47:52] Token OK: A21AAJ1_ox_ggw9aGJno...
+[2026-11-12 19:47:52] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php total=0.35
+[2026-11-12 19:47:52] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"orden_5","custom_id":"orden_5","amount":{"currency_code":"EUR","value":"0.35"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda\/carrito.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-11-12 19:47:53] Orden HTTP code: 201
+[2026-11-12 19:47:53] Orden curl error: ninguno
+[2026-11-12 19:47:53] Orden raw response: {"id":"06T4869457510811L","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/06T4869457510811L","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=06T4869457510811L","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/06T4869457510811L","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/06T4869457510811L/capture","rel":"capture","method":"POST"}]}
+[2026-11-12 19:47:53] Orden creada OK. order_id=06T4869457510811L
+[2026-11-12 19:47:53] paypal_order_id guardado en BD (ordenes)
+[2026-11-12 19:47:53] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=06T4869457510811L
+[2026-11-15 17:13:25] === NUEVA PETICIÓN crear_orden.php ===
+[2026-11-15 17:13:25] SESSION user_id: 1
+[2026-11-15 17:13:25] GET orden_id: 6
+[2026-11-15 17:13:25] PAYPAL_MODE: sandbox
+[2026-11-15 17:13:25] PAYPAL_API: https://api-m.sandbox.paypal.com
+[2026-11-15 17:13:25] PAYPAL_CLIENT_ID: AaqWcm9gQx8EnL8...
+[2026-11-15 17:13:25] APP_URL: https://fungamemc.net
+[2026-11-15 17:13:25] Orden encontrada: ID=6 total=19.99 descuento=0.00
+[2026-11-15 17:13:26] Token HTTP code: 200
+[2026-11-15 17:13:26] Token curl error: ninguno
+[2026-11-15 17:13:26] Token raw response: {"scope":"https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/c
+[2026-11-15 17:13:26] Token OK: A21AALfH-eorYsuRO1j5...
+[2026-11-15 17:13:26] Creando orden PayPal. return_url=https://fungamemc.net/tienda/capturar_pago.php total=19.99
+[2026-11-15 17:13:26] Payload: {"intent":"CAPTURE","purchase_units":[{"reference_id":"orden_6","custom_id":"orden_6","amount":{"currency_code":"EUR","value":"19.99"}}],"application_context":{"return_url":"https:\/\/fungamemc.net\/tienda\/capturar_pago.php","cancel_url":"https:\/\/fungamemc.net\/tienda\/carrito.php","shipping_preference":"NO_SHIPPING","locale":"es-ES","brand_name":"FunGameMC"}}
+[2026-11-15 17:13:27] Orden HTTP code: 201
+[2026-11-15 17:13:27] Orden curl error: ninguno
+[2026-11-15 17:13:27] Orden raw response: {"id":"76B0503892937991W","status":"CREATED","links":[{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/76B0503892937991W","rel":"self","method":"GET"},{"href":"https://www.sandbox.paypal.com/checkoutnow?token=76B0503892937991W","rel":"approve","method":"GET"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/76B0503892937991W","rel":"update","method":"PATCH"},{"href":"https://api.sandbox.paypal.com/v2/checkout/orders/76B0503892937991W/capture","rel":"capture","method":"POST"}]}
+[2026-11-15 17:13:27] Orden creada OK. order_id=76B0503892937991W
+[2026-11-15 17:13:27] paypal_order_id guardado en BD (ordenes)
+[2026-11-15 17:13:27] Redirigiendo a PayPal approve: https://www.sandbox.paypal.com/checkoutnow?token=76B0503892937991W

@@ -1,0 +1,121 @@
+[22-Jun-2026 10:50:48 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\core\mailer.php on line 17
+[22-Jun-2026 10:50:48 Europe/Berlin] [Mailer] Error al enviar email a: sb-usrzo50614670@personal.example.com | Asunto: Compra confirmada - FunGameMC
+[24-Jun-2026 12:59:38 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\core\mailer.php on line 18
+[24-Jun-2026 12:59:38 Europe/Berlin] [Mailer] Error al enviar email a: marcossaez091@gmail.com | Asunto: 🔑 Recupera tu contraseña — FunGameMC
+[24-Jun-2026 13:00:31 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\core\mailer.php on line 18
+[24-Jun-2026 13:00:31 Europe/Berlin] [Mailer] Error al enviar email a: marcossaez091@gmail.com | Asunto: 🔑 Recupera tu contraseña — FunGameMC
+[24-Jun-2026 13:16:21 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[24-Jun-2026 13:16:24 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:192
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 192
+[24-Jun-2026 13:16:28 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[24-Jun-2026 13:16:43 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[24-Jun-2026 13:16:44 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[24-Jun-2026 13:16:44 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[24-Jun-2026 13:16:44 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[24-Jun-2026 13:16:46 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[24-Jun-2026 13:16:48 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:192
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 192
+[24-Jun-2026 13:16:49 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_field() in C:\xampp\htdocs\admin\equipo.php:157
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\admin\equipo.php on line 157
+[25-Jun-2026 00:34:07 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 146
+[25-Jun-2026 00:34:07 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 147
+[25-Jun-2026 00:34:07 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 148
+[25-Jun-2026 00:34:51 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 146
+[25-Jun-2026 00:34:51 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 147
+[25-Jun-2026 00:34:51 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 148
+[25-Jun-2026 00:34:53 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 146
+[25-Jun-2026 00:34:53 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 147
+[25-Jun-2026 00:34:53 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 148
+[25-Jun-2026 00:34:54 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 146
+[25-Jun-2026 00:34:54 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 147
+[25-Jun-2026 00:34:54 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 148
+[25-Jun-2026 00:34:54 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 146
+[25-Jun-2026 00:34:54 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 147
+[25-Jun-2026 00:34:54 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 148
+[25-Jun-2026 00:34:55 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 146
+[25-Jun-2026 00:34:55 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 147
+[25-Jun-2026 00:34:55 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\admin\store.php on line 148
+[2026-06-28 11:06:44] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"6","jugador":"poTajote","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 11:06:44] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{}"}
+[2026-06-28 11:17:33] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"7","jugador":"poTajote","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 11:17:33] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{}"}
+[2026-06-28 11:19:52] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"8","jugador":"poTajote","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 11:19:53] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 11:41:19] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"9","jugador":"aplaschu","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 11:41:20] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 11:44:04] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"10","jugador":"elcidrodrigo. (1155453638815252482)","tipo":"Mute","origen":"discord"}
+[2026-06-28 11:49:50] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"11","jugador":"zoroastro3700","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 11:49:50] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 11:50:41] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"12","jugador":"zoroastro3700","tipo":"TempMute","origen":"minecraft"}
+[2026-06-28 11:50:42] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 11:55:07] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"13","jugador":"zoroastro3700","tipo":"TempMute","origen":"minecraft"}
+[2026-06-28 11:55:08] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 11:55:11] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"14","jugador":"zoroastro3700","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 11:55:12] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 11:59:11] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"15","jugador":"migupere (1388807884468387921)","tipo":"TempBan","origen":"discord"}
+[2026-06-28 11:59:49] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"16","jugador":"migupere (1388807884468387921)","tipo":"TempBan","origen":"discord"}
+[2026-06-28 12:01:03] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"17","jugador":"marcosgamer0091","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 12:01:03] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:01:23] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"18","jugador":"marcosgamer0091","tipo":"TempBan","origen":"minecraft"}
+[2026-06-28 12:01:24] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:01:28] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"19","jugador":"marcosgamer0091","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 12:01:28] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:05:41] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"20","jugador":"marcosgamer0091","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 12:05:42] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:05:43] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"21","jugador":"marcosgamer0091","tipo":"TempBan","origen":"minecraft"}
+[2026-06-28 12:05:43] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:09:07] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"22","jugador":"marcosgamer0091","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 12:09:07] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:09:08] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"23","jugador":"marcosgamer0091","tipo":"TempBan","origen":"minecraft"}
+[2026-06-28 12:09:08] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:11:53] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"24","jugador":"marcosgamer0091","tipo":"TempBan","origen":"minecraft"}
+[2026-06-28 12:11:53] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-28 12:11:54] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"25","jugador":"marcosgamer0091","tipo":"Warn","origen":"minecraft"}
+[2026-06-28 12:11:54] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[2026-06-29 14:01:45] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"26","jugador":"elcidrodrigo. (1155453638815252482)","tipo":"Kick","origen":"discord"}
+[2026-07-02 14:58:39] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"27","jugador":"abraham30228._93691 (1503251278036340817)","tipo":"TempMute","origen":"discord"}
+[2026-08-02 13:37:28] [sanciones-api] [INFO] Sanción insertada correctamente {"id":"28","jugador":"potajote","tipo":"TempBan","origen":"minecraft"}
+[2026-08-02 13:37:28] [sanciones-api] [INFO] Bot de Discord notificado {"response":"{\"ok\":true}"}
+[13-Sep-2026 11:38:24 Europe/Berlin] PHP Warning:  Uncaught PDOException: SQLSTATE[HY000]: General error: 2006 MySQL server has gone away in C:\xampp\htdocs\index.php:19
+Stack trace:
+#0 C:\xampp\htdocs\index.php(19): PDOStatement->execute()
+#1 {main}
+  thrown in C:\xampp\htdocs\index.php on line 19
+[13-Sep-2026 11:38:24 Europe/Berlin] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\index.php on line 21
+[19-Nov-2026 06:47:38 Europe/Berlin] PHP Warning:  Undefined array key "inicio'" in C:\xampp\htdocs\tienda.php on line 131
+[19-Nov-2026 06:47:38 Europe/Berlin] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\tienda.php on line 131
+[19-Nov-2026 06:47:38 Europe/Berlin] PHP Warning:  Undefined array key "1'" in C:\xampp\htdocs\tienda.php on line 131
+[19-Nov-2026 06:47:38 Europe/Berlin] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\tienda.php on line 131
+[26-Nov-2026 21:18:33 Europe/Berlin] [ERR-C7004E] 500 servido por Apache · /500
+[26-Nov-2026 21:18:43 Europe/Berlin] [ERR-B0DCE3] 500 servido por Apache · /500
+[26-Nov-2026 21:20:53 Europe/Berlin] PHP Warning:  Undefined array key "d" in C:\xampp\htdocs\admin\analitica.php on line 16
+[26-Nov-2026 21:27:29 Europe/Berlin] PHP Warning:  Undefined array key "d" in C:\xampp\htdocs\admin\analitica.php on line 16
+[28-Nov-2026 13:42:21 Europe/Berlin] PHP Warning:  Undefined array key "d" in C:\xampp\htdocs\admin\analitica.php on line 16
+[28-Nov-2026 13:43:21 Europe/Berlin] PHP Warning:  Undefined array key "d" in C:\xampp\htdocs\admin\analitica.php on line 16

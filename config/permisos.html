@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permisos VIP — FunGameMC</title>
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#12151c; --panel2:#171b24; --border:#242938;
+    --text:#e7ebf3; --muted:#7d879b; --muted2:#525a6b;
+    --accent:#3ea6ff;
+    --advanced:#9aa5b1; --ultra:#4fa8e0; --elite:#f0c419;
+    --nova:#b565f5; --infinity:#22d9d1; --supreme:#ff5f6d;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 15% -10%, #131a26 0%, transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, #1a1220 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    min-height:100vh;
+  }
+  .wrap{ max-width:1600px; margin:0 auto; padding:28px 22px 80px; }
+
+  /* ── Header ── */
+  header{ margin-bottom:22px; }
+  .eyebrow{ font-size:.72rem; letter-spacing:3px; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:8px; }
+  h1{ margin:0 0 6px; font-size:1.9rem; font-weight:900; font-style:italic; letter-spacing:.5px; }
+  h1 span{ color:var(--accent); }
+  .subtitle{ color:var(--muted); font-size:.92rem; max-width:720px; line-height:1.55; }
+
+  /* ── Toolbar ── */
+  .toolbar{
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin:20px 0 18px; padding:14px 16px; background:var(--panel);
+    border:1px solid var(--border); border-radius:12px;
+  }
+  .toolbar .status{ font-size:.8rem; color:var(--muted2); margin-right:auto; }
+  .toolbar .status.saved{ color:#22d38a; }
+  button.tbtn{
+    background:var(--panel2); border:1px solid var(--border); color:var(--text);
+    padding:9px 16px; border-radius:8px; font-size:.82rem; font-weight:700;
+    cursor:pointer; transition:.2s; display:inline-flex; align-items:center; gap:7px;
+  }
+  button.tbtn:hover{ border-color:var(--accent); color:var(--accent); }
+  button.tbtn.danger:hover{ border-color:#ff5f6d; color:#ff5f6d; }
+  button.tbtn.primary{ background:var(--accent); color:#08111c; border-color:var(--accent); }
+  button.tbtn.primary:hover{ opacity:.88; color:#08111c; }
+
+  /* ── Legend ── */
+  .legend{ display:flex; flex-wrap:wrap; gap:16px; font-size:.76rem; color:var(--muted); margin-bottom:16px; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend b{ color:var(--text); }
+  .lg-swatch{ width:12px; height:12px; border-radius:3px; display:inline-block; }
+
+  /* ── Table shell ── */
+  .table-shell{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    overflow:auto; max-height:80vh; position:relative;
+  }
+  table{ border-collapse:separate; border-spacing:0; width:100%; min-width:1360px; }
+
+  thead th{
+    position:sticky; top:0; z-index:3;
+    background:#0e1119; padding:0; border-bottom:1px solid var(--border);
+  }
+  thead th:first-child{ z-index:5; }
+
+  .perm-col-head{
+    text-align:left; padding:14px 16px; font-size:.78rem; letter-spacing:.5px;
+    text-transform:uppercase; color:var(--muted); font-weight:800;
+    background:#0e1119; position:sticky; left:0; z-index:4; min-width:340px;
+  }
+
+  .rank-head{ min-width:150px; padding:0; }
+  .rank-head-inner{
+    padding:14px 10px 12px; text-align:center;
+    border-bottom:3px solid var(--rc);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--rc) 16%, #0e1119) 0%, #0e1119 100%);
+  }
+  .rank-badge{
+    display:inline-flex; align-items:center; gap:6px; font-weight:900;
+    font-size:.95rem; color:var(--rc); text-shadow:0 0 14px color-mix(in srgb, var(--rc) 55%, transparent);
+  }
+  .rank-badge .diamond{
+    width:9px; height:9px; background:var(--rc); transform:rotate(45deg);
+    box-shadow:0 0 8px var(--rc);
+  }
+  .rank-tier{ font-size:.66rem; color:var(--muted2); text-transform:uppercase; letter-spacing:1.5px; margin-top:2px; }
+  .rank-progress{ font-size:.68rem; color:var(--muted); margin-top:6px; font-variant-numeric:tabular-nums; }
+
+  /* ── Section headers ── */
+  tr.section-row td{
+    padding:11px 16px; font-weight:800; font-size:.82rem; letter-spacing:.4px;
+    color:#0b0d12; background:linear-gradient(90deg, var(--accent), #7ad0ff);
+    position:sticky; left:0;
+  }
+  tr.section-row .plugin-fill{ background:transparent; }
+
+  /* ── Rows ── */
+  tbody tr.perm-row:nth-child(even){ background:rgba(255,255,255,.015); }
+  tbody tr.perm-row:hover{ background:rgba(62,166,255,.06); }
+
+  td.perm-name{
+    position:sticky; left:0; z-index:1;
+    background:inherit; background-color:var(--panel);
+    padding:11px 16px; font-size:.86rem; border-bottom:1px solid var(--border);
+    border-right:1px solid var(--border);
+  }
+  tbody tr.perm-row:nth-child(even) td.perm-name{ background-color:#141822; }
+  tbody tr.perm-row:hover td.perm-name{ background-color:#132030; }
+
+  .perm-title{ font-weight:600; color:var(--text); }
+  .perm-note{ display:block; font-size:.72rem; color:var(--muted2); margin-top:2px; font-weight:400; }
+
+  td.cell{
+    padding:9px 10px; border-bottom:1px solid var(--border);
+    border-right:1px solid var(--border); text-align:center; vertical-align:middle;
+  }
+  td.cell:last-child{ border-right:none; }
+
+  .cell-inner{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+
+  /* Checkbox */
+  input[type=checkbox]{
+    width:19px; height:19px; cursor:pointer; accent-color:var(--rank-accent, var(--accent));
+  }
+
+  /* Text / number inputs */
+  input[type=text], input[type=number]{
+    width:100%; max-width:130px; background:#0d1017; border:1px solid var(--border);
+    color:var(--text); border-radius:6px; padding:6px 8px; font-size:.78rem;
+    text-align:center; transition:border-color .2s;
+  }
+  input[type=text]:focus, input[type=number]:focus{
+    outline:none; border-color:var(--rank-accent, var(--accent));
+  }
+  input[type=text]::placeholder{ color:#3d4457; font-size:.72rem; }
+  input[type=text]:disabled, input[type=number]:disabled{ opacity:.25; cursor:not-allowed; }
+
+  input[type=number]{ max-width:70px; }
+
+  footer{ text-align:center; color:var(--muted2); font-size:.75rem; margin-top:26px; }
+
+  /* ── Modal de importación ── */
+  .modal-overlay{
+    display:none; position:fixed; inset:0; background:rgba(5,7,11,.75);
+    backdrop-filter:blur(3px); z-index:50; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-box{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:24px; width:100%; max-width:620px; max-height:85vh; overflow:auto;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  .modal-box h3{ margin:0 0 8px; font-size:1.15rem; }
+  .modal-box p{ color:var(--muted); font-size:.84rem; line-height:1.5; margin:0 0 14px; }
+  #importTextarea{
+    width:100%; min-height:220px; background:#0d1017; border:1px solid var(--border);
+    color:var(--text); border-radius:8px; padding:12px; font-size:.78rem; font-family:monospace;
+    resize:vertical; box-sizing:border-box;
+  }
+  #importTextarea:focus{ outline:none; border-color:var(--accent); }
+  .import-preview{ font-size:.78rem; color:var(--muted); margin-top:10px; min-height:16px; }
+  .import-preview.ok{ color:#22d38a; }
+  .import-preview.warn{ color:#f0c419; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:16px; }
+
+  @media (max-width:760px){
+    h1{ font-size:1.4rem; }
+    .table-shell{ max-height:70vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Planificación de rangos</div>
+    <h1>Permisos VIP — FunGame<span>MC</span></h1>
+    <div class="subtitle">
+      Marca lo que cada rango tiene, escribe cooldowns/formatos donde aplique y usa los números
+      para límites (como <code>/homes</code>). Todo se guarda automáticamente en este navegador.
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <span class="status" id="statusText">Sin cambios todavía</span>
+    <button class="tbtn" id="btnImport">📥 Importar resumen</button>
+    <button class="tbtn" id="btnCopy">📋 Copiar resumen</button>
+    <button class="tbtn danger" id="btnReset">🗑️ Vaciar todo</button>
+  </div>
+
+  <div class="legend">
+    <span><span class="lg-swatch" style="background:var(--advanced)"></span> <b>Advanced</b> · rango base</span>
+    <span><span class="lg-swatch" style="background:var(--ultra)"></span> <b>Ultra</b></span>
+    <span><span class="lg-swatch" style="background:var(--elite)"></span> <b>Élite</b></span>
+    <span><span class="lg-swatch" style="background:var(--nova)"></span> <b>Nova</b></span>
+    <span><span class="lg-swatch" style="background:var(--infinity)"></span> <b>Infinity</b></span>
+    <span><span class="lg-swatch" style="background:var(--supreme)"></span> <b>Supreme</b> · rango tope</span>
+  </div>
+
+  <div class="table-shell">
+    <table id="permTable">
+      <thead>
+        <tr id="headRow">
+          <th class="perm-col-head">Permiso / Ventaja</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <footer>Los datos se guardan solo en este navegador (localStorage) — no se envían a ningún sitio.</footer>
+</div>
+
+<!-- Modal de importación -->
+<div id="importOverlay" class="modal-overlay">
+  <div class="modal-box">
+    <h3>📥 Importar resumen</h3>
+    <p>Pega aquí el texto que te haya pasado tu amigo (el que genera el botón "Copiar resumen"). Se rellenarán las casillas correspondientes y podrás seguir editándolas con normalidad.</p>
+    <textarea id="importTextarea" placeholder="PERMISOS VIP — FunGameMC&#10;========================================&#10;&#10;[ ADVANCED ]&#10;EssentialsX:&#10;  - Keep XP al morir: Sí&#10;..."></textarea>
+    <div id="importPreview" class="import-preview"></div>
+    <div class="modal-actions">
+      <button class="tbtn" id="btnImportCancel">Cancelar</button>
+      <button class="tbtn primary" id="btnImportApply">Aplicar importación</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   1. DATOS: rangos y permisos
+═══════════════════════════════════════════════════ */
+const RANKS = [
+  { id:'advanced', label:'Advanced', tier:'Rango 1', color:'var(--advanced)' },
+  { id:'ultra',    label:'Ultra',    tier:'Rango 2', color:'var(--ultra)'    },
+  { id:'elite',    label:'Élite',    tier:'Rango 3', color:'var(--elite)'    },
+  { id:'nova',     label:'Nova',     tier:'Rango 4', color:'var(--nova)'     },
+  { id:'infinity', label:'Infinity', tier:'Rango 5', color:'var(--infinity)'},
+  { id:'supreme',  label:'Supreme',  tier:'Rango 6', color:'var(--supreme)' },
+];
+
+// type: 'check' | 'checktext' | 'number' | 'text'
+const SECTIONS = [
+  { plugin:'EssentialsX', items:[
+    { id:'keepxp',        label:'Keep XP al morir',        type:'check' },
+    { id:'joinfull',      label:'Entrar con el server lleno', type:'check' },
+    { id:'jump',          label:'/jump',                    type:'checktext', ph:'cooldown ej: 300s', note:'Teletransporte instantáneo hacia donde miras' },
+    { id:'lightning',     label:'/lightning',                type:'checktext', ph:'cooldown ej: 300s' },
+    { id:'msgformat',     label:'Formato de texto en /msg',  type:'checktext', ph:'ej: &d[MSG] &f' },
+    { id:'near',          label:'/near',                     type:'checktext', ph:'cooldown' },
+    { id:'freecmds',      label:'Comandos sin coste',        type:'text', ph:'ej: /heal, /feed, /fly', wide:true },
+    { id:'paymultiple',   label:'Pagar a varios a la vez (pay.multiple)', type:'check' },
+    { id:'payoffline',    label:'Pagar a jugadores offline (pay.offline)', type:'check' },
+    { id:'ptime',         label:'/ptime',                    type:'checktext', ph:'cooldown' },
+    { id:'pweather',      label:'/pweather',                 type:'checktext', ph:'cooldown' },
+    { id:'repair',        label:'/repair',                   type:'checktext', ph:'cooldown' },
+    { id:'repairall',     label:'/repair all',               type:'checktext', ph:'cooldown' },
+    { id:'repairarmor',   label:'/repair armor',             type:'checktext', ph:'cooldown' },
+    { id:'skull',         label:'/skull',                    type:'checktext', ph:'cooldown' },
+    { id:'speed',         label:'/speed',                    type:'checktext', ph:'cooldown / nivel máx' },
+    { id:'speedfly',      label:'/speed (modo vuelo)',       type:'checktext', ph:'cooldown / nivel máx' },
+    { id:'tpskip',        label:'Saltarse el cooldown de teleport', type:'check' },
+    { id:'tptimermove',   label:'teleport.timer.move',       type:'check', note:'No cancelar TP al moverse' },
+    { id:'tpahere',       label:'/tpahere',                  type:'checktext', ph:'cooldown' },
+    { id:'workbench',     label:'/workbench',                type:'check' },
+    { id:'anvil',         label:'/anvil',                    type:'check' },
+    { id:'cartography',   label:'/cartographytable',         type:'check' },
+    { id:'grindstone',    label:'/grindstone',               type:'check' },
+    { id:'loom',          label:'/loom',                     type:'check' },
+    { id:'stonecutter',   label:'/stonecutter',              type:'check' },
+    { id:'smithing',      label:'/smithingtable',            type:'check' },
+    { id:'signdesign',    label:'Carteles con diseño/colores', type:'checktext', ph:'especifica formato', wide:true },
+    { id:'chatdesign',    label:'Chat con colores y formato', type:'checktext', ph:'especifica formato', wide:true },
+    { id:'ignoresleep',   label:'Ignorar dormir (sleep)',    type:'check' },
+    { id:'top',           label:'/top',                      type:'checktext', ph:'cooldown' },
+    { id:'bottom',        label:'/bottom',                   type:'checktext', ph:'cooldown' },
+    { id:'tpauto',        label:'/tpauto',                   type:'checktext', ph:'cooldown' },
+    { id:'bypasscd',      label:'Bypass cooldown de comandos', type:'checktext', ph:'cuáles', wide:true },
+    { id:'disposal',      label:'/disposal',                 type:'check', note:'Eliminador de items' },
+    { id:'enderchest',    label:'/enderchest',               type:'checktext', ph:'cooldown' },
+    { id:'ext',           label:'/ext',                      type:'checktext', ph:'cooldown', note:'Quitar fuego de ti mismo' },
+    { id:'fly',           label:'/fly',                      type:'checktext', ph:'límites/cooldown' },
+    { id:'hat',           label:'/hat',                      type:'check' },
+    { id:'heal',          label:'/heal',                     type:'checktext', ph:'cooldown' },
+    { id:'god',           label:'/god',                      type:'checktext', ph:'límites/cooldown' },
+    { id:'homes',         label:'/homes',                    type:'number', ph:'cantidad' },
+    { id:'sellmulti',     label:'Multiplicador en /sell',    type:'checktext', ph:'ej: x1.2' },
+    { id:'back',          label:'/back',                     type:'checktext', ph:'cooldown', note:'Teleport y tras morir' },
+    { id:'break',         label:'/break',                    type:'checktext', ph:'cooldown' },
+    { id:'book',          label:'/book',                     type:'checktext', ph:'cooldown' },
+    { id:'clear',         label:'/clear',                    type:'checktext', ph:'cooldown' },
+    { id:'afk',           label:'/afk',                      type:'checktext', ph:'cooldown' },
+    { id:'afkmsg',        label:'/afk message',              type:'checktext', ph:'formato' },
+  ]},
+  { plugin:'JobsReborn', items:[
+    { id:'jobtax',        label:'Impuestos',                 type:'checktext', ph:'% o cantidad' },
+    { id:'jobmax',        label:'Máximo de trabajos',        type:'number', ph:'cantidad' },
+    { id:'jobboost',      label:'Boost en Jobs',             type:'checktext', ph:'ej: +15%' },
+    { id:'petpay',        label:'PetPay',                    type:'checktext', ph:'condiciones', note:'Pago por kill de mascota' },
+  ]},
+  { plugin:'ItemsAdder', items:[
+    { id:'emojis',        label:'Emojis en carteles y chat', type:'check' },
+  ]},
+  { plugin:'Minepacks', items:[
+    { id:'slots',         label:'Espacio de slots VIP',      type:'number', ph:'cantidad' },
+    { id:'backpackclean', label:'/backpack clean',           type:'check' },
+    { id:'keepbackpack',  label:'Keep on death',             type:'check' },
+  ]},
+  { plugin:'AuraSkills', items:[
+    { id:'auramulti',     label:'Multiplicadores',           type:'checktext', ph:'ej: XP x1.3' },
+    { id:'jobslimit',     label:'Límite de jobs',            type:'number', ph:'cantidad' },
+  ]},
+  { plugin:'ConditionalEvents', items:[
+    { id:'eventbypass',   label:'Bypass cooldowns en eventos', type:'checktext', ph:'cuáles', wide:true },
+  ]},
+];
+
+const STORAGE_KEY = 'fgmc_vip_permisos_v1';
+
+/* ══════════════════════════════════════════════════
+   2. Construcción de la tabla
+═══════════════════════════════════════════════════ */
+const headRow = document.getElementById('headRow');
+RANKS.forEach(r => {
+  const th = document.createElement('th');
+  th.className = 'rank-head';
+  th.innerHTML = `
+    <div class="rank-head-inner" style="--rc:${r.color}">
+      <div class="rank-badge"><span class="diamond"></span>${r.label}</div>
+      <div class="rank-tier">${r.tier}</div>
+      <div class="rank-progress" id="prog-${r.id}">0/0</div>
+    </div>`;
+  headRow.appendChild(th);
+});
+
+const tbody = document.getElementById('tableBody');
+let totalItems = 0;
+
+SECTIONS.forEach(section => {
+  const secRow = document.createElement('tr');
+  secRow.className = 'section-row';
+  secRow.innerHTML = `<td>${section.plugin}</td>` + RANKS.map(() => `<td class="plugin-fill"></td>`).join('');
+  tbody.appendChild(secRow);
+
+  section.items.forEach(item => {
+    totalItems++;
+    const row = document.createElement('tr');
+    row.className = 'perm-row';
+
+    const nameTd = document.createElement('td');
+    nameTd.className = 'perm-name';
+    nameTd.innerHTML = `<span class="perm-title">${item.label}</span>${item.note ? `<span class="perm-note">${item.note}</span>` : ''}`;
+    row.appendChild(nameTd);
+
+    RANKS.forEach(rank => {
+      const td = document.createElement('td');
+      td.className = 'cell';
+      const base = `${item.id}:${rank.id}`;
+      let inner = '<div class="cell-inner" style="--rank-accent:' + rank.color + '">';
+
+      if (item.type === 'check') {
+        inner += `<input type="checkbox" data-key="${base}:check">`;
+      } else if (item.type === 'checktext') {
+        inner += `<input type="checkbox" data-key="${base}:check" data-pairtext="${base}:text">`;
+        inner += `<input type="text" data-key="${base}:text" placeholder="${item.ph || ''}" style="${item.wide ? 'max-width:150px' : ''}" disabled>`;
+      } else if (item.type === 'number') {
+        inner += `<input type="number" min="0" data-key="${base}:num" placeholder="${item.ph || '0'}">`;
+      } else if (item.type === 'text') {
+        inner += `<input type="text" data-key="${base}:text" placeholder="${item.ph || ''}" style="${item.wide ? 'max-width:160px' : ''}">`;
+      }
+      inner += '</div>';
+      td.innerHTML = inner;
+      row.appendChild(td);
+    });
+
+    tbody.appendChild(row);
+  });
+});
+
+/* ══════════════════════════════════════════════════
+   3. Guardado / carga (localStorage)
+═══════════════════════════════════════════════════ */
+const statusEl = document.getElementById('statusText');
+let saveTimer = null;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) { return {}; }
+}
+
+function saveData(data) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    statusEl.textContent = '✓ Guardado — ' + new Date().toLocaleTimeString('es-ES');
+    statusEl.classList.add('saved');
+  } catch (e) {
+    statusEl.textContent = 'No se pudo guardar (¿localStorage bloqueado?)';
+    statusEl.classList.remove('saved');
+  }
+}
+
+function collectData() {
+  const data = {};
+  document.querySelectorAll('[data-key]').forEach(el => {
+    if (el.type === 'checkbox') {
+      if (el.checked) data[el.dataset.key] = true;
+    } else if (el.value.trim() !== '') {
+      data[el.dataset.key] = el.value;
+    }
+  });
+  return data;
+}
+
+function applyData(data) {
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const v = data[el.dataset.key];
+    if (el.type === 'checkbox') {
+      el.checked = !!v;
+      if (el.dataset.pairtext) {
+        const pair = document.querySelector(`[data-key="${el.dataset.pairtext}"]`);
+        if (pair) pair.disabled = !el.checked;
+      }
+    } else if (v !== undefined) {
+      el.value = v;
+    }
+  });
+  updateProgress();
+}
+
+function scheduleSave() {
+  statusEl.textContent = 'Guardando…';
+  statusEl.classList.remove('saved');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => saveData(collectData()), 400);
+}
+
+function updateProgress() {
+  RANKS.forEach(rank => {
+    let filled = 0;
+    SECTIONS.forEach(section => section.items.forEach(item => {
+      const base = `${item.id}:${rank.id}`;
+      if (item.type === 'check') {
+        const cb = document.querySelector(`[data-key="${base}:check"]`);
+        if (cb && cb.checked) filled++;
+      } else if (item.type === 'checktext') {
+        const cb = document.querySelector(`[data-key="${base}:check"]`);
+        if (cb && cb.checked) filled++;
+      } else {
+        const el = document.querySelector(`[data-key="${base}:num"], [data-key="${base}:text"]`);
+        if (el && el.value.trim() !== '') filled++;
+      }
+    }));
+    document.getElementById('prog-' + rank.id).textContent = `${filled}/${totalItems}`;
+  });
+}
+
+tbody.addEventListener('input', e => {
+  if (!e.target.dataset.key) return;
+  scheduleSave();
+  updateProgress();
+});
+
+tbody.addEventListener('change', e => {
+  const el = e.target;
+  if (el.type === 'checkbox' && el.dataset.pairtext) {
+    const pair = document.querySelector(`[data-key="${el.dataset.pairtext}"]`);
+    if (pair) {
+      pair.disabled = !el.checked;
+      if (!el.checked) pair.value = '';
+    }
+  }
+});
+
+/* ══════════════════════════════════════════════════
+   4. Botones: copiar resumen / vaciar
+═══════════════════════════════════════════════════ */
+function resetAllFields() {
+  document.querySelectorAll('[data-key]').forEach(el => {
+    if (el.type === 'checkbox') el.checked = false;
+    else el.value = '';
+  });
+  document.querySelectorAll('[data-pairtext]').forEach(cb => {
+    const pair = document.querySelector(`[data-key="${cb.dataset.pairtext}"]`);
+    if (pair) pair.disabled = true;
+  });
+}
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (!confirm('¿Vaciar todos los permisos marcados? Esta acción no se puede deshacer.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  resetAllFields();
+  updateProgress();
+  statusEl.textContent = 'Todo vaciado';
+  statusEl.classList.remove('saved');
+});
+
+function buildSummaryText() {
+  const data = collectData();
+  let out = 'PERMISOS VIP — FunGameMC\n' + '='.repeat(40) + '\n';
+
+  RANKS.forEach(rank => {
+    const lines = [];
+    SECTIONS.forEach(section => {
+      const secLines = [];
+      section.items.forEach(item => {
+        const base = `${item.id}:${rank.id}`;
+        if (item.type === 'check') {
+          if (data[`${base}:check`]) secLines.push(`  - ${item.label}: Sí`);
+        } else if (item.type === 'checktext') {
+          if (data[`${base}:check`]) {
+            const txt = data[`${base}:text`];
+            secLines.push(`  - ${item.label}: Sí${txt ? ' (' + txt + ')' : ''}`);
+          }
+        } else if (item.type === 'number') {
+          if (data[`${base}:num`]) secLines.push(`  - ${item.label}: ${data[`${base}:num`]}`);
+        } else if (item.type === 'text') {
+          if (data[`${base}:text`]) secLines.push(`  - ${item.label}: ${data[`${base}:text`]}`);
+        }
+      });
+      if (secLines.length) lines.push(`${section.plugin}:\n` + secLines.join('\n'));
+    });
+
+    out += `\n[ ${rank.label.toUpperCase()} ]\n`;
+    out += lines.length ? lines.join('\n') + '\n' : '  (sin permisos configurados)\n';
+  });
+
+  return out;
+}
+
+document.getElementById('btnCopy').addEventListener('click', () => {
+  const out = buildSummaryText();
+  navigator.clipboard.writeText(out).then(() => {
+    statusEl.textContent = '✓ Resumen copiado al portapapeles';
+    statusEl.classList.add('saved');
+  }).catch(() => {
+    alert(out); // fallback si el navegador bloquea el portapapeles
+  });
+});
+
+/* ══════════════════════════════════════════════════
+   5. Importar resumen
+═══════════════════════════════════════════════════ */
+const rankByLabel = {};
+RANKS.forEach(r => rankByLabel[r.label.toUpperCase()] = r.id);
+
+const itemByLabel = {};
+SECTIONS.forEach(sec => sec.items.forEach(it => { itemByLabel[it.label] = it; }));
+
+function parseSummary(text) {
+  const data = {};
+  let currentRank = null;
+  let matched = 0, unmatched = 0;
+
+  text.split(/\r?\n/).forEach(raw => {
+    const line = raw.trim();
+    if (!line) return;
+
+    const rankMatch = line.match(/^\[\s*(.+?)\s*\]$/);
+    if (rankMatch) {
+      currentRank = rankByLabel[rankMatch[1].toUpperCase()] || null;
+      return;
+    }
+    if (!currentRank) return;
+
+    const itemMatch = raw.match(/^\s*-\s*(.+?):\s*(.*)$/);
+    if (!itemMatch) return; // cabeceras de plugin o "(sin permisos...)" — se ignoran
+
+    const label = itemMatch[1].trim();
+    const value = itemMatch[2].trim();
+    const item = itemByLabel[label];
+    if (!item) { unmatched++; return; }
+    matched++;
+
+    const base = `${item.id}:${currentRank}`;
+    if (item.type === 'check') {
+      if (value === 'Sí') data[`${base}:check`] = true;
+    } else if (item.type === 'checktext') {
+      if (value.startsWith('Sí')) {
+        data[`${base}:check`] = true;
+        const m = value.match(/\(([^)]*)\)\s*$/);
+        if (m) data[`${base}:text`] = m[1];
+      }
+    } else if (item.type === 'number') {
+      if (value !== '') data[`${base}:num`] = value;
+    } else if (item.type === 'text') {
+      if (value !== '') data[`${base}:text`] = value;
+    }
+  });
+
+  return { data, matched, unmatched };
+}
+
+const overlay   = document.getElementById('importOverlay');
+const importTA  = document.getElementById('importTextarea');
+const importPre = document.getElementById('importPreview');
+
+document.getElementById('btnImport').addEventListener('click', () => {
+  importTA.value = '';
+  importPre.textContent = '';
+  importPre.className = 'import-preview';
+  overlay.classList.add('show');
+  importTA.focus();
+});
+
+document.getElementById('btnImportCancel').addEventListener('click', () => {
+  overlay.classList.remove('show');
+});
+overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+importTA.addEventListener('input', () => {
+  if (!importTA.value.trim()) { importPre.textContent = ''; importPre.className = 'import-preview'; return; }
+  const { matched, unmatched } = parseSummary(importTA.value);
+  if (matched === 0) {
+    importPre.textContent = '⚠️ No se reconoce ningún permiso en este texto. ¿Es el formato correcto?';
+    importPre.className = 'import-preview warn';
+  } else {
+    importPre.textContent = `✓ ${matched} permisos reconocidos` + (unmatched ? ` · ${unmatched} líneas no reconocidas (se ignorarán)` : '');
+    importPre.className = 'import-preview ok';
+  }
+});
+
+document.getElementById('btnImportApply').addEventListener('click', () => {
+  const text = importTA.value.trim();
+  if (!text) return;
+  const { data, matched } = parseSummary(text);
+  if (matched === 0) {
+    alert('No se ha reconocido ningún permiso válido en el texto pegado.');
+    return;
+  }
+  if (!confirm(`Se van a reemplazar TODOS los datos actuales por los ${matched} permisos importados. ¿Continuar?`)) return;
+
+  resetAllFields();
+  applyData(data);
+  saveData(collectData());
+  overlay.classList.remove('show');
+  statusEl.textContent = `✓ Importados ${matched} permisos`;
+  statusEl.classList.add('saved');
+});
+
+/* ══════════════════════════════════════════════════
+   6. Arranque
+═══════════════════════════════════════════════════ */
+applyData(loadData());
+</script>
+</body>
+</html>
